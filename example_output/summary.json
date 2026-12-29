@@ -1,0 +1,11 @@
+{
+  "input_rows": 484,
+  "accepted_rows": 473,
+  "rejected_rows": 11,
+  "orders": 473,
+  "units": 938,
+  "gross_revenue": 56898.66,
+  "net_revenue": 54025.77,
+  "discount_total": 2872.89,
+  "average_order_value": 114.22
+}

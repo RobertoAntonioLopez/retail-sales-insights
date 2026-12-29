@@ -25,7 +25,7 @@ def save_chart(reports: dict[str, pd.DataFrame], destination: Path) -> None:
     trend.tick_params(axis="x", labelrotation=35)
 
     bars = mix.barh(categories["category"], categories["net_revenue"], color="#167D91")
-    mix.bar_label(bars, fmt="$%0.0f", padding=4, fontsize=9)
+    mix.bar_label(bars, fmt=lambda value: f"${value:,.0f}", padding=4, fontsize=9)
     mix.set_title("Revenue by category", loc="left")
     mix.set_xlim(0, max(categories["net_revenue"].max() * 1.27, 1))
 
