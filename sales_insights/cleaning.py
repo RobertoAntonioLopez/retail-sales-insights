@@ -3,7 +3,6 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
 COLUMNS = (
@@ -55,11 +54,11 @@ def clean_orders(raw: pd.DataFrame) -> CleaningResult:
         orders[column] = pd.to_numeric(orders[column], errors="coerce")
 
     quantity = orders["quantity"]
-    valid_quantity = np.isfinite(quantity) & quantity.gt(0) & quantity.mod(1).eq(0)
+    valid_quantity = quantity.between(1, 2**63 - 1) & quantity.mod(1).eq(0)
     flag(~valid_quantity.fillna(False), "invalid_quantity")
 
     price = orders["unit_price"]
-    flag(~(np.isfinite(price) & price.gt(0)).fillna(False), "invalid_unit_price")
+    flag(~(price.gt(0) & price.lt(float("inf"))).fillna(False), "invalid_unit_price")
 
     discount = orders["discount_pct"]
     flag(~discount.between(0, 100).fillna(False), "invalid_discount")
